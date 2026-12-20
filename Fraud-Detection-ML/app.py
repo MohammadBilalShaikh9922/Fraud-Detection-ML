@@ -1231,6 +1231,48 @@ with tab3:
         unsafe_allow_html=True
     )
 
+
+    # =====================================================
+    # DOWNLOAD SAMPLE CSV TEMPLATE
+    # =====================================================
+
+    st.markdown("### 📥 SAMPLE TRANSACTION TEMPLATE")
+
+    st.caption(
+        "Download a sample CSV with all required model features. "
+        "Replace the example values with your own dataset values."
+    )
+
+    sample_row = {
+        feature: 0.0 for feature in feature_names
+    }
+
+    if "Time" in sample_row:
+        sample_row["Time"] = 406.0
+
+    if "Amount" in sample_row:
+        sample_row["Amount"] = 149.62
+
+    sample_template = pd.DataFrame(
+        [sample_row],
+        columns=feature_names
+    )
+
+    st.download_button(
+        "⬇️ DOWNLOAD SAMPLE CSV TEMPLATE",
+        data=sample_template.to_csv(index=False).encode("utf-8"),
+        file_name="fraudguard_sample_template.csv",
+        mime="text/csv",
+        use_container_width=True
+    )
+
+    st.info(
+        "This template contains synthetic example values. "
+        "It includes the 30 required input features; the Class column "
+        "is not required for prediction."
+    )
+
+    
     uploaded = st.file_uploader(
         "UPLOAD TRANSACTION CSV",
         type=["csv"],
