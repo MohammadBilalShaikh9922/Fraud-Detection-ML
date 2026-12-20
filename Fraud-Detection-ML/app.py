@@ -874,11 +874,32 @@ with tab1:
 
             with cols[i % 3]:
 
+                if feature == "Time":
+                    friendly_label = "Transaction Time (seconds)"
+                    help_text = (
+                        "Number of seconds elapsed between this transaction "
+                        "and the first transaction in the dataset."
+                    )
+            
+                elif feature == "Amount":
+                    friendly_label = "Transaction Amount"
+                    help_text = (
+                        "The transaction amount in the dataset's original currency."
+                    )
+            
+                else:
+                    friendly_label = f"{feature} — Anonymised Signal"
+                    help_text = (
+                        f"{feature} is a transformed numerical feature from the "
+                        "original dataset. Its underlying meaning is not disclosed."
+                    )
+            
                 values[feature] = st.number_input(
-                    feature,
+                    friendly_label,
                     value=float(default),
                     format="%.6f",
-                    key=f"single_{feature}"
+                    key=f"single_{feature}",
+                    help=help_text
                 )
 
         st.divider()
