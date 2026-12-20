@@ -681,7 +681,7 @@ test_metrics = metadata.get("test_metrics", {})
 # HERO HEADER
 # =========================================================
 
-st.markdown(f"""
+st.html(f"""
 <div class="hero">
     <div class="hero-scanline"></div>
 
@@ -748,7 +748,7 @@ st.markdown(f"""
 
     </div>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
 # =========================================================
@@ -1390,7 +1390,7 @@ with tab3:
 # FOOTER
 # =========================================================
 
-st.markdown("""
+st.html("""
 <div class="footer">
 
     <div class="footer-main">
@@ -1428,4 +1428,4 @@ st.markdown("""
     </div>
 
 </div>
-""", unsafe_allow_html=True)
+""")
