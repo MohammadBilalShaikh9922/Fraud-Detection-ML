@@ -860,17 +860,65 @@ with tab1:
         "along with transaction Time and Amount."
     )
 
+   
+    # =====================================================
+    # QUICK DEMO + FULL TRANSACTION INPUT
+    # =====================================================
+
     values = {}
+
+    # Synthetic example values for demonstration only
+    demo_values = {
+        feature: 0.0 for feature in feature_names
+    }
+
+    if "Time" in demo_values:
+        demo_values["Time"] = 406.0
+
+    if "Amount" in demo_values:
+        demo_values["Amount"] = 149.62
+
+    # Initialise input values
+    for feature in feature_names:
+        key = f"single_{feature}"
+
+        if key not in st.session_state:
+            st.session_state[key] = (
+                100.0 if feature == "Amount" else 0.0
+            )
+
+    st.markdown("### Choose your input method")
+
+    st.caption(
+        "Load a synthetic example automatically or enter "
+        "your own complete dataset record below."
+    )
+
+    if st.button(
+        "🧪 LOAD SAMPLE TRANSACTION",
+        use_container_width=True
+    ):
+        for feature in feature_names:
+            st.session_state[f"single_{feature}"] = float(
+                demo_values[feature]
+            )
+
+        st.success(
+            "Sample transaction loaded! You can now analyse it."
+        )
+
+    st.info(
+        "Demo values are synthetic and are not taken from a real "
+        "bank transaction."
+    )
 
     with st.form("transaction_form"):
 
-        st.markdown("#### TRANSACTION INPUT PARAMETERS")
+        st.markdown("#### FULL TRANSACTION INPUT PARAMETERS")
 
         cols = st.columns(3)
 
         for i, feature in enumerate(feature_names):
-
-            default = 100.0 if feature == "Amount" else 0.0
 
             with cols[i % 3]:
 
@@ -880,23 +928,22 @@ with tab1:
                         "Number of seconds elapsed between this transaction "
                         "and the first transaction in the dataset."
                     )
-            
+
                 elif feature == "Amount":
                     friendly_label = "Transaction Amount"
                     help_text = (
                         "The transaction amount in the dataset's original currency."
                     )
-            
+
                 else:
                     friendly_label = f"{feature} — Anonymised Signal"
                     help_text = (
-                        f"{feature} is a transformed numerical feature from the "
-                        "original dataset. Its underlying meaning is not disclosed."
+                        f"{feature} is a transformed numerical feature from "
+                        "the original dataset. Its underlying meaning is not disclosed."
                     )
-            
+
                 values[feature] = st.number_input(
                     friendly_label,
-                    value=float(default),
                     format="%.6f",
                     key=f"single_{feature}",
                     help=help_text
@@ -917,6 +964,7 @@ with tab1:
             "⚡ ANALYSE TRANSACTION",
             use_container_width=True
         )
+
 
     if submitted:
 
