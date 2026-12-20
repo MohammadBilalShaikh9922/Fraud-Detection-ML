@@ -1,0 +1,68 @@
+{
+    "project": "Intelligent Financial Fraud Detection System Using Machine Learning",
+    "selected_model": "Random Forest",
+    "threshold": 0.7346819003315211,
+    "features": [
+        "Time",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "Amount"
+    ],
+    "random_state": 42,
+    "duplicate_rows_removed": 1081,
+    "training_samples": 226980,
+    "testing_samples": 56746,
+    "validation_model_comparison": {
+        "Random Forest": {
+            "Accuracy": 0.9994272623138603,
+            "Precision": 0.8125,
+            "Recall": 0.8552631578947368,
+            "F1 Score": 0.8333333333333334,
+            "ROC-AUC": 0.9756155061086078,
+            "Average Precision": 0.868495031498382
+        },
+        "Logistic Regression": {
+            "Accuracy": 0.9719578817516962,
+            "Precision": 0.051685393258426963,
+            "Recall": 0.9078947368421053,
+            "F1 Score": 0.09780297661233169,
+            "ROC-AUC": 0.9735596576392437,
+            "Average Precision": 0.8147653641371161
+        }
+    },
+    "test_metrics": {
+        "Accuracy": 0.9993832164381631,
+        "Precision": 0.9166666666666666,
+        "Recall": 0.6947368421052632,
+        "F1 Score": 0.7904191616766467,
+        "ROC-AUC": 0.9771940663471356,
+        "Average Precision": 0.7947568616977827
+    },
+    "note": "Educational prototype. Metrics are from a stratified held-out test set."
+}
