@@ -786,6 +786,45 @@ with st.sidebar:
         "Predictions are experimental and require human review."
     )
 
+# =========================================================
+# QUICK START GUIDE
+# =========================================================
+
+with st.expander("🚀 QUICK START — HOW TO USE FRAUDGUARD", expanded=True):
+
+    st.markdown("### Welcome to FraudGuard!")
+
+    st.caption(
+        "Follow these three simple steps to explore the fraud detection system."
+    )
+
+    guide1, guide2, guide3 = st.columns(3)
+
+    with guide1:
+        st.markdown("#### 🔍 1. Transaction Analysis")
+        st.write(
+            "Enter transaction features and run the AI model "
+            "to estimate fraud probability."
+        )
+
+    with guide2:
+        st.markdown("#### 📊 2. Model Intelligence")
+        st.write(
+            "Explore model accuracy, precision, recall, F1 score, "
+            "and other performance metrics."
+        )
+
+    with guide3:
+        st.markdown("#### 📁 3. Batch Risk Analysis")
+        st.write(
+            "Upload a CSV file to analyse multiple transactions "
+            "and download the scored results."
+        )
+
+    st.info(
+        "💡 Important: V1–V28 are anonymised dataset features. "
+        "This is an educational prototype, not a real banking fraud prevention system."
+    )
 
 # =========================================================
 # NAVIGATION
