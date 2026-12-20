@@ -33,7 +33,7 @@ METADATA_PATH = BASE_DIR / "models" / "model_metadata.json"
 
 
 # =========================================================
-# PREMIUM DARK UI
+# FUTURISTIC DESIGN SYSTEM
 # =========================================================
 
 st.markdown("""
@@ -42,20 +42,21 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-    --bg: #080d18;
-    --panel: #101a2b;
-    --panel2: #142238;
+    --bg: #050a12;
+    --panel: #0d1725;
+    --panel2: #122238;
     --green: #36e6a0;
     --cyan: #40c9ff;
     --text: #f0f5ff;
     --muted: #91a2bb;
+    --red: #ff657a;
 }
 
 .stApp {
     background:
-        radial-gradient(ellipse at 10% 0%, #102c35 0%, transparent 35%),
-        radial-gradient(ellipse at 95% 10%, #172447 0%, transparent 35%),
-        var(--bg);
+        radial-gradient(ellipse at 5% 0%, rgba(15,75,70,.24), transparent 35%),
+        radial-gradient(ellipse at 95% 5%, rgba(37,66,130,.22), transparent 35%),
+        #050a12;
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
 }
@@ -65,21 +66,21 @@ st.markdown("""
 }
 
 [data-testid="stSidebar"] {
-    background: #0b1423;
-    border-right: 1px solid #23344a;
+    background: linear-gradient(180deg,#0b1725,#07101c);
+    border-right: 1px solid #20374b;
 }
 
 [data-testid="stSidebar"] * {
     color: var(--text);
 }
 
-h1, h2, h3 {
-    font-family: 'Space Grotesk', sans-serif !important;
+h1,h2,h3,h4 {
+    font-family: 'Space Grotesk',sans-serif !important;
     color: var(--text) !important;
 }
 
-p, label, span {
-    font-family: 'DM Sans', sans-serif;
+p,label {
+    font-family: 'DM Sans',sans-serif;
 }
 
 .block-container {
@@ -88,101 +89,247 @@ p, label, span {
     max-width: 1500px;
 }
 
+
+/* =====================================================
+   FUTURISTIC HERO
+===================================================== */
+
 .hero {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
-    padding: 32px;
-    border-radius: 22px;
-    border: 1px solid #29465b;
-    background: linear-gradient(120deg, #102b35, #12203a 60%, #17213b);
-    margin-bottom: 25px;
-    box-shadow: 0 15px 45px rgba(0,0,0,.24);
+    min-height: 260px;
+    padding: 38px 42px;
+    border-radius: 24px;
+    border: 1px solid rgba(64,201,255,.30);
+    background:
+        linear-gradient(115deg,
+            rgba(7,25,37,.98),
+            rgba(10,34,49,.97) 48%,
+            rgba(13,24,52,.98));
+    margin-bottom: 27px;
+    box-shadow:
+        0 18px 55px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+.hero:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .22;
+    background-image:
+        linear-gradient(rgba(64,201,255,.18) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(64,201,255,.18) 1px,transparent 1px);
+    background-size: 34px 34px;
+    mask-image: linear-gradient(90deg,black,transparent 90%);
 }
 
 .hero:after {
     content: "";
     position: absolute;
-    width: 240px;
-    height: 240px;
+    z-index: -1;
+    width: 360px;
+    height: 360px;
+    right: 5%;
+    top: -170px;
     border-radius: 50%;
-    background: rgba(54,230,160,.10);
-    filter: blur(55px);
-    right: 8%;
-    top: -100px;
+    background: radial-gradient(
+        circle,
+        rgba(54,230,160,.24),
+        rgba(64,201,255,.10) 42%,
+        transparent 70%
+    );
+    filter: blur(12px);
+    animation: heroGlow 7s ease-in-out infinite alternate;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+}
+
+.hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #70eac0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    margin-bottom: 13px;
+}
+
+.hero-kicker:before {
+    content: "";
+    width: 23px;
+    height: 1px;
+    background: linear-gradient(90deg,#36e6a0,#40c9ff);
+    box-shadow: 0 0 10px rgba(54,230,160,.8);
 }
 
 .hero-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(30px, 4vw, 46px);
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: clamp(36px,4.5vw,56px);
+    line-height: 1.05;
     font-weight: 800;
-    letter-spacing: -1.5px;
-    margin: 0;
-    color: #ffffff;
+    letter-spacing: -2px;
+    color: white;
+    text-shadow: 0 0 28px rgba(64,201,255,.18);
+}
+
+.hero-title span {
+    color: #69edbd;
+    text-shadow: 0 0 22px rgba(54,230,160,.35);
 }
 
 .hero-subtitle {
     color: #a8bbcf;
-    font-size: 15px;
-    margin-top: 8px;
-    max-width: 650px;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 14px;
+    max-width: 620px;
+}
+
+.hero-bottom {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 22px;
 }
 
 .status-pill {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    padding: 8px 13px;
-    margin-top: 18px;
-    background: rgba(54,230,160,.10);
-    border: 1px solid rgba(54,230,160,.35);
-    color: #65f5bb;
+    padding: 9px 15px;
+    background: rgba(54,230,160,.09);
+    border: 1px solid rgba(54,230,160,.36);
+    color: #79f5c5;
     border-radius: 30px;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
+    box-shadow: 0 0 22px rgba(54,230,160,.07);
 }
 
 .status-dot {
-    width: 8px;
-    height: 8px;
-    background: #36e6a0;
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    background: var(--green);
     border-radius: 50%;
-    box-shadow: 0 0 12px #36e6a0;
+    box-shadow: 0 0 8px var(--green),0 0 17px rgba(54,230,160,.8);
     animation: pulse 1.8s infinite;
 }
 
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: .35; }
+.hero-meta {
+    color: #8299b2;
+    font-size: 10px;
+    letter-spacing: 1.1px;
+    font-weight: 700;
 }
 
+.hero-scanline {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    left: -35%;
+    width: 22%;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(64,201,255,.08),
+        transparent
+    );
+    transform: skewX(-18deg);
+    animation: scan 8s ease-in-out infinite;
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes pulse {
+    0%,100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: .4;
+        transform: scale(.82);
+    }
+}
+
+@keyframes heroGlow {
+    from {
+        transform: translate(-12px,0) scale(.92);
+        opacity: .65;
+    }
+    to {
+        transform: translate(12px,18px) scale(1.08);
+        opacity: 1;
+    }
+}
+
+@keyframes scan {
+    0%,35% {
+        left: -35%;
+        opacity: 0;
+    }
+    48% {
+        opacity: 1;
+    }
+    72%,100% {
+        left: 120%;
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   SECTION HEADINGS
+===================================================== */
+
 .section-heading {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 22px;
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 23px;
     font-weight: 700;
-    margin: 12px 0 5px 0;
+    margin: 12px 0 5px;
     color: #f0f5ff;
 }
 
 .section-caption {
     color: #91a2bb;
     font-size: 13px;
-    margin-bottom: 18px;
+    margin-bottom: 19px;
 }
 
+
+/* =====================================================
+   METRIC CARDS
+===================================================== */
+
 [data-testid="stMetric"] {
-    background: linear-gradient(145deg, #142238, #101a2b);
-    border: 1px solid #263c54;
+    background: linear-gradient(145deg,#14253a,#0d1725);
+    border: 1px solid #263f55;
     padding: 19px 20px;
     border-radius: 16px;
     transition: all .25s ease;
-    box-shadow: 0 7px 20px rgba(0,0,0,.12);
+    box-shadow: 0 7px 22px rgba(0,0,0,.16);
 }
 
 [data-testid="stMetric"]:hover {
     transform: translateY(-4px);
-    border-color: #36e6a0;
-    box-shadow: 0 10px 28px rgba(54,230,160,.10);
+    border-color: var(--green);
+    box-shadow: 0 10px 30px rgba(54,230,160,.12);
 }
 
 [data-testid="stMetricLabel"] {
@@ -191,17 +338,22 @@ p, label, span {
 }
 
 [data-testid="stMetricValue"] {
-    color: #ffffff !important;
-    font-family: 'Space Grotesk', sans-serif;
+    color: white !important;
+    font-family: 'Space Grotesk',sans-serif;
     font-weight: 700;
 }
 
+
+/* =====================================================
+   TABS
+===================================================== */
+
 .stTabs [data-baseweb="tab-list"] {
     gap: 10px;
-    background: #0d1727;
+    background: #0b1625;
     padding: 8px;
     border-radius: 14px;
-    border: 1px solid #24364e;
+    border: 1px solid #24384d;
 }
 
 .stTabs [data-baseweb="tab"] {
@@ -213,14 +365,19 @@ p, label, span {
 }
 
 .stTabs [aria-selected="true"] {
-    background: #183d3b !important;
+    background: #153d3b !important;
     color: #65f5bb !important;
 }
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
 
 .stButton > button,
 .stDownloadButton > button,
 [data-testid="stFormSubmitButton"] > button {
-    background: linear-gradient(100deg, #1cbf88, #36e6a0);
+    background: linear-gradient(105deg,#1cbf88,#36e6a0);
     color: #06151a !important;
     font-weight: 800;
     border: none;
@@ -233,8 +390,13 @@ p, label, span {
 .stDownloadButton > button:hover,
 [data-testid="stFormSubmitButton"] > button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(54,230,160,.25);
+    box-shadow: 0 8px 25px rgba(54,230,160,.28);
 }
+
+
+/* =====================================================
+   INPUTS
+===================================================== */
 
 .stTextInput input,
 .stNumberInput input,
@@ -265,13 +427,44 @@ div[data-testid="stAlert"] {
     border-radius: 12px;
 }
 
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
 .footer {
     text-align: center;
     color: #75869e;
     font-size: 12px;
-    padding: 22px 5px 5px;
+    padding: 24px 5px 5px;
     border-top: 1px solid #23344a;
     margin-top: 35px;
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVENESS
+===================================================== */
+
+@media (max-width:640px) {
+    .hero {
+        padding: 27px 22px;
+        min-height: 0;
+    }
+
+    .hero-title {
+        letter-spacing: -1.4px;
+    }
+
+    .hero-subtitle {
+        font-size: 13px;
+    }
+
+    .hero-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
 }
 
 </style>
@@ -279,7 +472,7 @@ div[data-testid="stAlert"] {
 
 
 # =========================================================
-# MODEL LOADING
+# LOAD MODEL AND METADATA
 # =========================================================
 
 if not MODEL_PATH.is_file():
@@ -305,6 +498,7 @@ def load_metadata(metadata_path):
 try:
     model = load_model(str(MODEL_PATH))
     metadata = load_metadata(str(METADATA_PATH))
+
 except Exception as error:
     st.error(f"Unable to load the trained model: {error}")
     st.stop()
@@ -323,17 +517,38 @@ test_metrics = metadata.get("test_metrics", {})
 st.markdown("""
 <div class="hero">
 
-    <div class="hero-title">🛡️ FraudGuard</div>
+    <div class="hero-scanline"></div>
 
-    <div class="hero-subtitle">
-        AI-powered financial transaction intelligence.
-        Detect suspicious patterns, evaluate transaction risk,
-        and explore machine-learning performance.
-    </div>
+    <div class="hero-content">
 
-    <div class="status-pill">
-        <span class="status-dot"></span>
-        MODEL ONLINE · RANDOM FOREST
+        <div class="hero-kicker">
+            NEXT-GENERATION FINANCIAL SECURITY
+        </div>
+
+        <div class="hero-title">
+            🛡️ Fraud<span>Guard</span>
+        </div>
+
+        <div class="hero-subtitle">
+            AI-powered financial transaction intelligence.
+            Detect suspicious patterns, evaluate transaction risk,
+            and explore machine-learning performance with a smarter,
+            data-driven security experience.
+        </div>
+
+        <div class="hero-bottom">
+
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                MODEL ONLINE · RANDOM FOREST
+            </div>
+
+            <div class="hero-meta">
+                AI RISK ENGINE / FINANCIAL SECURITY
+            </div>
+
+        </div>
+
     </div>
 
 </div>
@@ -352,19 +567,19 @@ with st.sidebar:
 
     st.divider()
 
-    st.markdown("### System status")
+    st.markdown("### SYSTEM STATUS")
 
     st.success("Model loaded successfully")
 
     st.markdown(f"**Algorithm:** {selected_model}")
 
-    st.markdown("**Features:** 30 transaction variables")
+    st.markdown(f"**Features:** {len(feature_names)} transaction variables")
 
     st.markdown(f"**Default threshold:** {threshold_default:.2%}")
 
     st.divider()
 
-    st.markdown("### About")
+    st.markdown("### PLATFORM INFORMATION")
 
     st.caption(
         "Educational machine-learning prototype using "
@@ -377,7 +592,7 @@ with st.sidebar:
 
 
 # =========================================================
-# MAIN NAVIGATION
+# NAVIGATION
 # =========================================================
 
 tab1, tab2, tab3 = st.tabs([
@@ -388,7 +603,7 @@ tab1, tab2, tab3 = st.tabs([
 
 
 # =========================================================
-# TAB 1: TRANSACTION CHECKER
+# TAB 1 — TRANSACTION ANALYSIS
 # =========================================================
 
 with tab1:
@@ -400,7 +615,7 @@ with tab1:
 
     st.markdown(
         '<div class="section-caption">'
-        'Enter transaction details to estimate its fraud probability.'
+        'Analyze an individual financial transaction using the trained AI model.'
         '</div>',
         unsafe_allow_html=True
     )
@@ -414,7 +629,7 @@ with tab1:
 
     with st.form("transaction_form"):
 
-        st.markdown("#### Transaction features")
+        st.markdown("#### TRANSACTION INPUT PARAMETERS")
 
         cols = st.columns(3)
 
@@ -443,7 +658,7 @@ with tab1:
         )
 
         submitted = st.form_submit_button(
-            "⚡ Analyse Transaction",
+            "⚡ ANALYSE TRANSACTION",
             use_container_width=True
         )
 
@@ -456,11 +671,13 @@ with tab1:
 
         try:
 
-            probability = float(model.predict_proba(sample)[0, 1])
+            probability = float(
+                model.predict_proba(sample)[0, 1]
+            )
 
             st.divider()
 
-            st.markdown("### Analysis result")
+            st.markdown("### AI ANALYSIS RESULT")
 
             result_col1, result_col2 = st.columns([1, 1])
 
@@ -474,13 +691,13 @@ with tab1:
                 if probability >= threshold:
 
                     st.error(
-                        "⚠️ Elevated risk — flagged for human review."
+                        "⚠️ ELEVATED RISK — FLAGGED FOR HUMAN REVIEW"
                     )
 
                 else:
 
                     st.success(
-                        "✓ Below the selected alert threshold."
+                        "✓ BELOW THE SELECTED ALERT THRESHOLD"
                     )
 
                 st.caption(
@@ -493,9 +710,12 @@ with tab1:
                     go.Indicator(
                         mode="gauge+number",
                         value=probability * 100,
-                        number={"suffix": "%", "font": {"color": "#ffffff"}},
+                        number={
+                            "suffix": "%",
+                            "font": {"color": "#ffffff"}
+                        },
                         title={
-                            "text": "Fraud probability",
+                            "text": "FRAUD PROBABILITY",
                             "font": {"color": "#a8bbcf"}
                         },
                         gauge={
@@ -508,13 +728,20 @@ with tab1:
                             "bgcolor": "#142238",
                             "bordercolor": "#2b405a",
                             "steps": [
-                                {"range": [0, threshold * 100],
-                                 "color": "#173b39"},
-                                {"range": [threshold * 100, 100],
-                                 "color": "#462c36"}
+                                {
+                                    "range": [0, threshold * 100],
+                                    "color": "#173b39"
+                                },
+                                {
+                                    "range": [threshold * 100, 100],
+                                    "color": "#462c36"
+                                }
                             ],
                             "threshold": {
-                                "line": {"color": "#ff657a", "width": 4},
+                                "line": {
+                                    "color": "#ff657a",
+                                    "width": 4
+                                },
                                 "thickness": 0.8,
                                 "value": threshold * 100
                             }
@@ -523,13 +750,16 @@ with tab1:
                 )
 
                 gauge.update_layout(
-                    height=250,
+                    height=260,
                     margin=dict(l=25, r=25, t=50, b=10),
                     paper_bgcolor="rgba(0,0,0,0)",
                     font={"color": "#ffffff"}
                 )
 
-                st.plotly_chart(gauge, use_container_width=True)
+                st.plotly_chart(
+                    gauge,
+                    use_container_width=True
+                )
 
             st.warning(
                 "This is a model prediction, not proof of fraud. "
@@ -542,13 +772,13 @@ with tab1:
 
 
 # =========================================================
-# TAB 2: MODEL PERFORMANCE
+# TAB 2 — MODEL INTELLIGENCE
 # =========================================================
 
 with tab2:
 
     st.markdown(
-        '<div class="section-heading">Model Intelligence</div>',
+        '<div class="section-heading">Model Intelligence Center</div>',
         unsafe_allow_html=True
     )
 
@@ -564,7 +794,7 @@ with tab2:
         metric_definitions = [
             ("Accuracy", "Accuracy", "Overall prediction correctness"),
             ("Precision", "Precision", "Correctness of fraud alerts"),
-            ("Recall", "Recall", "Fraud cases successfully detected"),
+            ("Recall", "Recall", "Actual fraud cases detected"),
             ("F1 Score", "F1 Score", "Balance of precision and recall"),
             ("ROC-AUC", "ROC-AUC", "Class separation capability"),
             ("Average Precision", "Average Precision", "Precision-recall performance")
@@ -593,7 +823,7 @@ with tab2:
 
         st.divider()
 
-        st.markdown("### Performance overview")
+        st.markdown("### MODEL PERFORMANCE OVERVIEW")
 
         chart_names = [
             "Accuracy",
@@ -624,7 +854,10 @@ with tab2:
                     ],
                     line=dict(width=0)
                 ),
-                text=[f"{v:.3f}" for v in chart_values],
+                text=[
+                    f"{value:.3f}"
+                    for value in chart_values
+                ],
                 textposition="outside"
             )
         )
@@ -633,7 +866,7 @@ with tab2:
             height=390,
             xaxis=dict(
                 range=[0, 1.12],
-                title="Score",
+                title="Performance score",
                 gridcolor="#263c54"
             ),
             yaxis=dict(autorange="reversed"),
@@ -648,18 +881,16 @@ with tab2:
             use_container_width=True
         )
 
-        with st.expander("View exact evaluation metrics"):
+        with st.expander("VIEW EXACT EVALUATION METRICS"):
 
             st.dataframe(
-                pd.DataFrame(
-                    [
-                        {
-                            "Metric": key,
-                            "Value": value
-                        }
-                        for key, value in test_metrics.items()
-                    ]
-                ),
+                pd.DataFrame([
+                    {
+                        "Metric": key,
+                        "Value": value
+                    }
+                    for key, value in test_metrics.items()
+                ]),
                 use_container_width=True,
                 hide_index=True
             )
@@ -673,11 +904,13 @@ with tab2:
 
     else:
 
-        st.info("Test metrics are not available in model_metadata.json.")
+        st.info(
+            "Test metrics are not available in model_metadata.json."
+        )
 
 
 # =========================================================
-# TAB 3: BATCH ANALYSIS
+# TAB 3 — BATCH RISK ANALYSIS
 # =========================================================
 
 with tab3:
@@ -695,7 +928,7 @@ with tab3:
     )
 
     uploaded = st.file_uploader(
-        "Upload transaction CSV",
+        "UPLOAD TRANSACTION CSV",
         type=["csv"],
         help="CSV must contain Time, V1–V28, and Amount."
     )
@@ -716,7 +949,8 @@ with tab3:
             batch = pd.read_csv(uploaded)
 
             missing = [
-                column for column in feature_names
+                column
+                for column in feature_names
                 if column not in batch.columns
             ]
 
@@ -728,7 +962,9 @@ with tab3:
 
             elif batch.empty:
 
-                st.warning("The uploaded CSV contains no transactions.")
+                st.warning(
+                    "The uploaded CSV contains no transactions."
+                )
 
             else:
 
@@ -737,7 +973,9 @@ with tab3:
                     errors="coerce"
                 )
 
-                invalid_count = int(batch_features.isna().sum().sum())
+                invalid_count = int(
+                    batch_features.isna().sum().sum()
+                )
 
                 if invalid_count:
 
@@ -773,7 +1011,7 @@ with tab3:
 
                     st.divider()
 
-                    st.markdown("### Batch scoring results")
+                    st.markdown("### BATCH SCORING RESULTS")
 
                     c1, c2, c3 = st.columns(3)
 
@@ -799,16 +1037,28 @@ with tab3:
 
                     with chart_col1:
 
-                        st.markdown("#### Risk distribution")
+                        st.markdown("#### RISK DISTRIBUTION")
 
                         risk_fig = go.Figure(
                             go.Pie(
-                                labels=["Flagged for review", "Below threshold"],
-                                values=[flagged, lower_risk],
+                                labels=[
+                                    "Flagged for review",
+                                    "Below threshold"
+                                ],
+                                values=[
+                                    flagged,
+                                    lower_risk
+                                ],
                                 hole=0.68,
                                 marker=dict(
-                                    colors=["#ff657a", "#36e6a0"],
-                                    line=dict(color="#101a2b", width=3)
+                                    colors=[
+                                        "#ff657a",
+                                        "#36e6a0"
+                                    ],
+                                    line=dict(
+                                        color="#101a2b",
+                                        width=3
+                                    )
                                 ),
                                 textinfo="label+percent"
                             )
@@ -819,7 +1069,12 @@ with tab3:
                             paper_bgcolor="rgba(0,0,0,0)",
                             font=dict(color="#dce8f7"),
                             showlegend=False,
-                            margin=dict(l=10, r=10, t=20, b=20)
+                            margin=dict(
+                                l=10,
+                                r=10,
+                                t=20,
+                                b=20
+                            )
                         )
 
                         st.plotly_chart(
@@ -829,7 +1084,9 @@ with tab3:
 
                     with chart_col2:
 
-                        st.markdown("#### Fraud probability distribution")
+                        st.markdown(
+                            "#### FRAUD PROBABILITY DISTRIBUTION"
+                        )
 
                         probability_fig = px.histogram(
                             x=probabilities,
@@ -861,7 +1118,12 @@ with tab3:
                             font=dict(color="#dce8f7"),
                             xaxis=dict(gridcolor="#263c54"),
                             yaxis=dict(gridcolor="#263c54"),
-                            margin=dict(l=10, r=10, t=35, b=20)
+                            margin=dict(
+                                l=10,
+                                r=10,
+                                t=35,
+                                b=20
+                            )
                         )
 
                         st.plotly_chart(
@@ -871,7 +1133,9 @@ with tab3:
 
                     st.divider()
 
-                    st.markdown("### Scored transaction records")
+                    st.markdown(
+                        "### SCORED TRANSACTION RECORDS"
+                    )
 
                     filter_option = st.selectbox(
                         "Filter transactions",
@@ -910,8 +1174,10 @@ with tab3:
                     )
 
                     st.download_button(
-                        "⬇️ Download all scored transactions",
-                        data=output.to_csv(index=False).encode("utf-8"),
+                        "⬇️ DOWNLOAD ALL SCORED TRANSACTIONS",
+                        data=output.to_csv(
+                            index=False
+                        ).encode("utf-8"),
                         file_name="fraud_scored_transactions.csv",
                         mime="text/csv",
                         use_container_width=True
@@ -919,7 +1185,9 @@ with tab3:
 
         except Exception as error:
 
-            st.error(f"Batch analysis failed: {error}")
+            st.error(
+                f"Batch analysis failed: {error}"
+            )
 
 
 # =========================================================
@@ -928,9 +1196,17 @@ with tab3:
 
 st.markdown("""
 <div class="footer">
-    🛡️ <b>FraudGuard</b> · AI Risk Intelligence<br><br>
-    Educational machine-learning project.
-    Not intended for real banking or emergency financial decisions.
+
+    🛡️ <b>FraudGuard</b> · AI Risk Intelligence
+
+    <br><br>
+
+    EDUCATIONAL MACHINE-LEARNING PROJECT
+
+    <br>
+
+    Not intended for real banking or financial decisions.
     Human review is required.
+
 </div>
 """, unsafe_allow_html=True)
